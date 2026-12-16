@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    container_name: smartcanteen-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartcanteen
+      POSTGRES_USER: smartcanteen
+      POSTGRES_PASSWORD: smartcanteen
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartcanteen_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartcanteen -d smartcanteen"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    container_name: smartcanteen-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://smartcanteen:smartcanteen@db:5432/smartcanteen
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  smartcanteen_pgdata:
