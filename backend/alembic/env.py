@@ -3,7 +3,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 from app.core.config import settings
 from app.db.session import Base
-from app.models import User
+from app.models import User, MenuItem
 
 config = context.config
 if config.config_file_name:

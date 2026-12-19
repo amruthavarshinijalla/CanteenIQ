@@ -21,3 +21,6 @@ backend/.env
 # Node dependencies and builds
 node_modules/
 dist/
+
+# TypeScript build cache
+*.tsbuildinfo

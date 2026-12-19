@@ -1,21 +1,23 @@
+
 services:
   db:
     image: postgres:16
     container_name: smartcanteen-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: smartcanteen
-      POSTGRES_USER: smartcanteen
-      POSTGRES_PASSWORD: smartcanteen
+      POSTGRES_DB: ${POSTGRES_DB:-smartcanteen}
+      POSTGRES_USER: ${POSTGRES_USER:-smartcanteen}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartcanteen}
     ports:
       - "5432:5432"
     volumes:
       - smartcanteen_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U smartcanteen -d smartcanteen"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
+
   api:
     build: ./backend
     container_name: smartcanteen-api
@@ -23,11 +25,20 @@ services:
     env_file:
       - ./backend/.env
     environment:
-      DATABASE_URL: postgresql://smartcanteen:smartcanteen@db:5432/smartcanteen
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartcanteen}:${POSTGRES_PASSWORD:-smartcanteen}@db:5432/${POSTGRES_DB:-smartcanteen}
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+
 volumes:
   smartcanteen_pgdata:
