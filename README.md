@@ -245,18 +245,33 @@ CanteenIQ supports three user roles.
 
 For security reasons, staff passwords and private environment variables are not included in this public repository.
 
-## Screenshots
+## Student Dashboard Screenshots
 
-Screenshots of the following application modules will be added:
+The student interface provides a complete food-ordering experience, from browsing the menu to tracking orders.
 
-- Student Dashboard
-- Food Menu and Cart
-- Order Tracking
-- Staff Dashboard
-- Kitchen Management
-- NGO Management
-- Surplus Food Management
-- Demand Forecasting
+### 1. Student Home Dashboard
+![Student Home](docs/screenshots/student-home.png)
+
+### 2. Food Menu
+![Food Menu](docs/screenshots/student-menu.png)
+
+### 3. Shopping Cart
+![Shopping Cart](docs/screenshots/student-cart.png)
+
+### 4. Pickup Time Selection
+![Pickup Time](docs/screenshots/pickup-time.png)
+
+### 5. Order Confirmation
+![Order Confirmation](docs/screenshots/order-confirmation.png)
+
+### 6. Order Tracking
+![Order Tracking](docs/screenshots/order-tracking.png)
+
+### 7. Home Dashboard with Active Order
+![Active Order](docs/screenshots/active-order-dashboard.png)
+
+### 8. Orders and Order History
+![Order History](docs/screenshots/order-history.png)
 
 ## Future Improvements
 
