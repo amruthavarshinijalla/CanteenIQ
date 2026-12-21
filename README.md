@@ -1,207 +1,275 @@
-# SmartCanteen – Full-Stack Canteen & Food Rescue Management System
+# CanteenIQ – Full-Stack Canteen & Food Rescue Platform
 
-SmartCanteen is a full-stack web application designed to simplify college canteen operations and reduce food waste. It connects students, canteen staff, and NGOs through a centralized platform for food ordering, order tracking, surplus food management, and food donation claims.
+CanteenIQ is a full-stack canteen management and food rescue platform designed to simplify campus food ordering, streamline kitchen operations, and reduce food wastage through surplus food redistribution.
 
-## Features
+The platform provides separate interfaces for Students, Staff, and NGOs, with real-time order updates, inventory management, NGO approval, surplus food claims, and demand forecasting.
 
-### Student
+## Live Application
+
+| Component | Link |
+|---|---|
+| Frontend Application | https://canteeniq-frontend.onrender.com |
+| Backend API | https://canteeniq-api.onrender.com |
+| API Specification (OpenAPI JSON) | https://canteeniq-api.onrender.com/openapi.json |
+| Backend Health Check | https://canteeniq-api.onrender.com/health |
+
+## User Roles and Features
+
+### 1. Student
+
 - Register and log in securely.
-- Browse the canteen menu.
-- View available food items.
-- Add items to the cart and place orders.
-- Make mock payments.
-- View order history and track order status.
+- Browse available food items.
+- View menu and item availability.
+- Add items to cart.
+- Place food orders.
+- Complete simulated payments.
+- Track order status.
+- View previous orders.
 
-### Staff
-- Staff authentication and dashboard.
-- Manage menu items and availability.
+### 2. Staff
+
+- Access the staff dashboard.
 - View and manage student orders.
-- Update order status: Placed, Preparing, Ready, and Collected.
-- Create surplus food donation posts.
-- Review and approve NGO registrations.
-- Monitor NGO food claims.
-- View demand forecasting recommendations.
+- Monitor kitchen operations.
+- Update order statuses.
+- Add, update, and manage menu items.
+- Manage food inventory.
+- Monitor surplus food.
+- Review NGO registration requests.
+- Approve eligible NGOs.
+- Monitor surplus food claims.
+- View demand forecasting results.
 
-### NGO
+### 3. NGO
+
 - Register an NGO account.
-- Wait for staff approval before accessing the NGO dashboard.
+- Access the platform after staff approval.
 - Browse available surplus food.
-- Claim available food donations.
-- View personal food claim history.
+- Claim available surplus food.
+- View personal claim history.
 
 ## Technology Stack
 
 | Layer | Technologies |
 |---|---|
 | Frontend | React, TypeScript, Vite |
-| Styling | CSS |
 | Backend | Python, FastAPI |
 | Database | PostgreSQL |
 | ORM | SQLAlchemy |
-| Database migrations | Alembic |
-| Authentication | JWT |
-| API documentation | Swagger / OpenAPI |
+| Migrations | Alembic |
+| Authentication | JWT, bcrypt |
+| Real-Time Communication | WebSockets |
 | Containerization | Docker, Docker Compose |
 | Testing | Pytest |
+| Deployment | Render |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Student / Staff / NGO] --> B[React Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[JWT Authentication]
+    C --> E[SQLAlchemy ORM]
+    E --> F[(PostgreSQL Database)]
+    C --> G[WebSocket Communication]
+    C --> H[Demand Forecasting]
+    C --> I[Surplus Food Management]
+```
 
 ## Key Technical Implementations
 
-- Role-based access control for students, staff, and NGOs.
-- JWT-based authentication.
-- Staff-controlled NGO approval workflow.
-- Database-backed menu, orders, surplus food, and claims.
-- Transactional stock updates and row locking for safer concurrent operations.
-- Order lifecycle management.
-- Surplus food quantity tracking.
-- Demand forecasting using historical order data.
-- WebSocket support for real-time updates.
-- API validation and error handling.
+- **JWT Authentication:** Secure user authentication and role-based access.
+- **Password Hashing:** Passwords are hashed using bcrypt.
+- **REST API:** FastAPI endpoints for application operations.
+- **Database Management:** PostgreSQL with SQLAlchemy ORM.
+- **Database Migrations:** Alembic for schema version control.
+- **Real-Time Updates:** WebSocket-based order status notifications.
+- **Inventory Management:** Updates food availability when orders are placed.
+- **Surplus Food Management:** Allows NGOs to claim available surplus food.
+- **Demand Forecasting:** Provides predictions based on available order history.
+- **Containerization:** Docker and Docker Compose for local deployment.
+- **Automated Testing:** Pytest-based backend testing.
 
-**Payment note:** Payments are currently simulated. No real payment gateway or financial transactions are integrated.
+## API Endpoints
+
+| Module | Endpoint | Purpose |
+|---|---|---|
+| Authentication | `/api/auth/register` | User registration |
+| Authentication | `/api/auth/login` | User login |
+| Authentication | `/api/auth/me` | Current user details |
+| Authentication | `/api/auth/ngo/pending` | Pending NGO requests |
+| Menu | `/api/menu/` | Retrieve menu |
+| Orders | `/api/orders/` | Create and retrieve orders |
+| Orders | `/api/orders/staff` | Staff order management |
+| Orders | `/api/orders/{order_id}/pay` | Simulated payment |
+| Orders | `/api/orders/{order_id}/status` | Update order status |
+| Surplus | `/api/surplus/` | Manage surplus food |
+| Claims | `/api/claims/` | Manage food claims |
+| Demand | `/api/demand/predictions` | Demand predictions |
+| WebSocket | `/ws/orders` | Real-time order updates |
+| Health | `/health` | Backend health status |
 
 ## Project Structure
 
 ```text
-SmartCanteen/
+CanteenIQ/
 │
 ├── backend/
 │   ├── app/
 │   │   ├── api/
 │   │   ├── core/
+│   │   ├── db/
 │   │   ├── models/
-│   │   └── schemas/
+│   │   ├── schemas/
+│   │   └── main.py
+│   │
 │   ├── alembic/
 │   ├── tests/
 │   ├── create_staff.py
 │   ├── seed_menu.py
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── Dockerfile
 │
-├── src/
-│   ├── utils/
-│   ├── App.tsx
-│   ├── data.ts
-│   ├── main.tsx
-│   ├── styles.css
-│   └── types.ts
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── utils/
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   └── package.json
 │
 ├── docker-compose.yml
-├── package.json
 └── README.md
 ```
 
-## Prerequisites
+## Installation and Local Setup
 
-Install the following:
+### Prerequisites
 
-- Node.js 20 or later
-- Python 3.11 or later
-- Docker Desktop
+- Python 3.12+
+- Node.js and npm
+- PostgreSQL 16 or Docker
 - Git
-
-## Run the Project Locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd SmartCanteen
+git clone https://github.com/amruthavarshinijalla/CanteenIQ.git
+
+cd CanteenIQ
 ```
 
-### 2. Configure the backend
+### 2. Backend Setup
 
-Create your environment file using the example:
-
-```bash
+```powershell
 cd backend
-copy .env.example .env
-cd ..
+
+python -m venv venv
+
+.\venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
 ```
 
-Update the environment variables in `backend/.env` as required. Use a secure JWT secret for your local environment.
+Configure the backend environment variables in your local `.env` file. Set the database connection string and other required application settings.
 
-### 3. Start the backend and database
+Run database migrations:
 
-From the project root:
-
-```bash
-docker compose up --build -d
+```powershell
+alembic upgrade head
 ```
 
-Check the backend health:
+Start the backend:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Backend runs locally at:
 
 ```text
-http://localhost:8000/health
+http://127.0.0.1:8000
 ```
 
-Open interactive API documentation:
+### 3. Frontend Setup
 
-```text
-http://localhost:8000/docs
-```
+Open another terminal:
 
-### 4. Start the frontend
+```powershell
+cd frontend
 
-Open another terminal in the project root:
-
-```bash
 npm install
+```
+
+Configure the frontend API URL in `.env`:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+```powershell
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+Open the local frontend URL displayed in your terminal.
 
-```text
-http://localhost:5173
-```
+### 4. Docker Setup
 
-If that port is occupied, Vite may use another port, such as 5174.
+From the project root:
 
-## Database Migrations
-
-The database schema is managed using Alembic.
-
-To check the current migration:
-
-```bash
-docker compose exec api alembic current
-```
-
-To apply migrations manually:
-
-```bash
-docker compose exec api alembic upgrade head
+```powershell
+docker compose up --build
 ```
 
 ## Testing
 
-Run backend tests inside the API container:
+Run backend tests:
 
-```bash
-docker compose exec api python -m pytest -q
+```powershell
+cd backend
+
+pytest -v
 ```
 
-Build the frontend:
+## Recruiter Demo Access
 
-```bash
-npm run build
-```
+CanteenIQ supports three user roles.
 
-## Important Project Notes
+- **Student:** Create an account directly through the application.
+- **Staff:** Demo account credentials are available upon request.
+- **NGO:** Register an account and wait for staff approval.
 
-- NGO accounts require staff approval before login.
-- Food claim quantities are checked against available surplus stock.
-- Order and claim operations use database transactions and locking to help prevent overselling.
-- Payment functionality is currently a mock implementation.
-- Use environment variables for credentials and secrets. Never commit `.env` files.
+For security reasons, staff passwords and private environment variables are not included in this public repository.
+
+## Screenshots
+
+Screenshots of the following application modules will be added:
+
+- Student Dashboard
+- Food Menu and Cart
+- Order Tracking
+- Staff Dashboard
+- Kitchen Management
+- NGO Management
+- Surplus Food Management
+- Demand Forecasting
 
 ## Future Improvements
 
-- Integration with a real payment gateway.
-- Production deployment and monitoring.
-- Enhanced analytics and demand forecasting.
-- Automated notifications for order and donation updates.
-- Additional security and performance testing.
+- Integrate a real payment gateway.
+- Improve demand forecasting using additional historical data.
+- Add advanced analytics and reporting.
+- Introduce enhanced notification functionality.
+- Improve automated integration and deployment testing.
 
 ## Project Goal
 
-SmartCanteen aims to improve the college canteen experience while supporting food redistribution. By connecting students, staff, and NGOs, the platform helps manage food orders efficiently and makes surplus food available for donation instead of waste.
+The goal of CanteenIQ is to build a centralized, scalable, and user-friendly campus food management system that improves canteen operations while encouraging food redistribution and reducing food wastage.
+
+---
+
+**Developed as a Full-Stack Development Project.**
