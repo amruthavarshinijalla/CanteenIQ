@@ -44,3 +44,10 @@ def health():
         "status": "ok",
         "service": "smartcanteen-api"
     }
+@app.get("/", tags=["Health"])
+def root():
+    return {
+        "message": "Welcome to CanteenIQ API",
+        "status": "running",
+        "documentation": "/docs"
+    }
