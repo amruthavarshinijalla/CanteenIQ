@@ -250,28 +250,36 @@ For security reasons, staff passwords and private environment variables are not 
 The student interface provides a complete food-ordering experience, from browsing the menu to tracking orders.
 
 ### 1. Student Home Dashboard
-![Student Home](docs/screenshots/student-home.png)
+<img width="2048" height="1072" alt="image" src="https://github.com/user-attachments/assets/b0dec08a-70a4-45da-881c-09fbeea7fa9f" />
+
 
 ### 2. Food Menu
-![Food Menu](docs/screenshots/student-menu.png)
+<img width="2048" height="1094" alt="image" src="https://github.com/user-attachments/assets/2b7a9477-dc76-4695-8680-facf0ca29af5" />
+
 
 ### 3. Shopping Cart
-![Shopping Cart](docs/screenshots/student-cart.png)
+<img width="2048" height="1093" alt="image" src="https://github.com/user-attachments/assets/49ac7a98-085d-486d-8571-7681ae8a7879" />
+
 
 ### 4. Pickup Time Selection
-![Pickup Time](docs/screenshots/pickup-time.png)
+<img width="2048" height="1088" alt="image" src="https://github.com/user-attachments/assets/32b6beed-2653-4723-ae5a-21b09919c9ff" />
+
 
 ### 5. Order Confirmation
-![Order Confirmation](docs/screenshots/order-confirmation.png)
+<img width="2048" height="1085" alt="image" src="https://github.com/user-attachments/assets/d52df798-3338-4ede-ba99-00a394bfb7bb" />
+
 
 ### 6. Order Tracking
-![Order Tracking](docs/screenshots/order-tracking.png)
+<img width="2048" height="1085" alt="image" src="https://github.com/user-attachments/assets/6a402cc0-c1dc-4470-88cb-7be16251bfc7" />
+
 
 ### 7. Home Dashboard with Active Order
-![Active Order](docs/screenshots/active-order-dashboard.png)
+<img width="2048" height="1092" alt="image" src="https://github.com/user-attachments/assets/e6f61b56-2f53-40c1-a5fa-38de13f399e1" />
+
 
 ### 8. Orders and Order History
-![Order History](docs/screenshots/order-history.png)
+<img width="2048" height="1101" alt="image" src="https://github.com/user-attachments/assets/5f07310e-55b8-473e-a7b1-9457645ada58" />
+
 
 ## Future Improvements
 
